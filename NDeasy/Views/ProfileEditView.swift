@@ -68,7 +68,13 @@ struct ProfileEditView: View {
     }
 
     private var canSave: Bool {
-        !deviceName.isEmpty && Double(aperture) != nil && Double(baseISO) != nil
+        !deviceName.isEmpty && parsedDouble(aperture) != nil && parsedDouble(baseISO) != nil
+    }
+
+    // The decimal keypad shows the device's locale separator (e.g. "," in French),
+    // but Double(String) only accepts ".". Normalize before parsing.
+    private func parsedDouble(_ text: String) -> Double? {
+        Double(text.replacingOccurrences(of: ",", with: "."))
     }
 
     private func toggle(_ filter: NDFilter) {
@@ -80,7 +86,7 @@ struct ProfileEditView: View {
     }
 
     private func save() {
-        guard let apertureValue = Double(aperture), let isoValue = Double(baseISO) else { return }
+        guard let apertureValue = parsedDouble(aperture), let isoValue = parsedDouble(baseISO) else { return }
         let updated = CameraProfile(
             id: profile?.id ?? UUID(),
             deviceName: deviceName,

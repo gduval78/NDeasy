@@ -112,17 +112,21 @@ Use `AppConstants.supportEmail` / `AppConstants.documentationURL` everywhere nee
 - Apple's auto-exposure algorithm optimizes for "a well-exposed photo," not for a neutral light-meter-style reading — calibration must be validated in the field (comparison against a real light meter)
 - Handle ISO/shutter min-max bounds and behavior in very low light
 - On multi-lens iPhones, correctly identify which camera/lens is active
+- **`AVCaptureSession` needs an output to actually stream frames.** An input-only session (no `AVCaptureVideoDataOutput`/preview layer) does not keep the ISP running — `device.iso`/`exposureDuration` stay frozen at their initial value regardless of real scene brightness. `ExposureMeter` adds an unused `AVCaptureVideoDataOutput` (with an empty sample buffer delegate) purely to keep metering live.
+- **Release the camera session when the app leaves the foreground.** iOS kills the app (signal 9, `FigCaptureSourceRemote` errors in the console) if it holds `AVCaptureSession` open while backgrounded/locked. `NDMeasureView` watches `\.scenePhase` and calls `meter.stop()` on any non-`.active` phase.
+- **A `List` row that is itself a `Button` containing another `Button` breaks `.swipeActions`.** `ProfilePickerView.profileRow` used to wrap the whole row in a `Button` (for tap-to-select) with a nested pencil `Button` — swipe-to-delete silently stopped working. Fix: make the row a plain `HStack` with `.contentShape(Rectangle()).onTapGesture { ... }` for selection, keep only the one real `Button` (the pencil) inside.
+- **`.decimalPad` shows the device locale's decimal separator** (e.g. `,` in French) but `Double(String)` only parses `.`. Any free-text numeric `TextField` with `.keyboardType(.decimalPad)` must normalize (`text.replacingOccurrences(of: ",", with: ".")`) before parsing — see `ProfileEditView.parsedDouble(_:)`.
 
 ## Data Model
 
 ```swift
-struct CameraProfile: Identifiable, Codable {
+struct CameraProfile: Identifiable, Codable, Hashable {
     let id: UUID
     var deviceName: String       // e.g. "DJI Mini 5 Pro"
     var lensLabel: String?       // e.g. "Wide", "Tele" — nil if single lens
     var aperture: Double         // fixed f-number, e.g. 2.8
     var baseISO: Double          // base ISO, e.g. 100
-    var defaultFilterKit: [NDFilter]
+    var ownedFilters: [NDFilter] // filters the user actually owns — empty when added from catalog, user adds their own via the edit sheet
 }
 
 struct NDFilter: Identifiable, Codable, Hashable {
@@ -130,6 +134,8 @@ struct NDFilter: Identifiable, Codable, Hashable {
     var stops: Double            // e.g. ND8 = 3 stops, ND32 = 5 stops, ND128 = 7 stops
     var label: String            // e.g. "ND8"
 }
+// NDFilter.theoreticalScale: full ND2…ND1024 scale, independent of ownership —
+// used to show the "ideal theoretical filter" alongside the owned-filter recommendation.
 
 struct CPLReading {
     var sunAzimuth: Double       // degrees
@@ -138,7 +144,8 @@ struct CPLReading {
     var angularDifference: Double
     var effectiveness: Effectiveness
 
-    enum Effectiveness { case strong, weak, none }
+    enum Effectiveness: String { case strong, moderate, weak, none }
+    // Effectiveness.labelKey: LocalizedStringKey for SwiftUI Text — never use .rawValue directly.
 }
 ```
 
@@ -198,11 +205,30 @@ xcodebuild -project NDeasy.xcodeproj -scheme NDeasy \
 - LSP diagnostics in the editor (e.g. "No such module 'UIKit'") are often false positives — trust `xcodebuild`, not LSP
 - Note: the camera/AE-stabilization logic in `ExposureMeter` cannot be meaningfully exercised in the Simulator (no real camera/exposure hardware) — verify that path on a physical device.
 
+### Device builds via CLI — recurring signing issue
+Every `xcodegen generate` rewrites `project.pbxproj` from scratch, which wipes any signing state Xcode had cached for the device destination. Building for the physical iPhone via `xcodebuild ... -allowProvisioningUpdates` right after a `xcodegen generate` reliably fails with `No Account for Team "734BTHL79S"` / `No profiles for 'com.gerardduval.NDeasy' were found`, even though the same command worked minutes earlier. **Fix:** open `NDeasy.xcodeproj` in Xcode (`open NDeasy.xcodeproj`), select the NDeasy target → Signing & Capabilities, confirm the team `gduvalsc@gmail.com` is selected, and click Run (▶) once from Xcode itself. After that one GUI build, `xcodebuild` from the CLI works again until the next `xcodegen generate`. Installing/launching after a successful CLI build:
+```bash
+xcrun devicectl device install app --device <device-id> "<DerivedData path>/ND Easy.app"
+xcrun devicectl device process launch --device <device-id> <bundle-id>
+```
+Note the **installed bundle ID may differ** from `PRODUCT_BUNDLE_IDENTIFIER` when signed with the free "iOS Team Provisioning Profile: *" — check the `bundleID:` field printed by `device install app` before calling `process launch`.
+
 ## PhotoVideoBackup Relationship
 - Separate app, separate ASO listing, no shared code or dependency
 - Cross-promotion planned via in-app links once both apps are published
 
+## App Store delivery — what's done vs. still needed
+Done:
+- Bundle ID `com.gerardduval.NDeasy`, display name "ND Easy", app icon, 8-language localization, privacy policy live at `https://gduval78.github.io/NDeasy/privacy-policy.html`.
+
+Still needed before submission (none of this can be done by Claude alone — flag to the user):
+- **App Store Connect listing**: create the app record, screenshots (per device size), ASO copy (title/subtitle/keywords/description) informed by the competitor analysis above, App Privacy questionnaire (camera + location usage, no data collected/transmitted per the privacy policy).
+- **Apple Developer Program membership** — current builds are signed with the free "iOS Team Provisioning Profile: *", which cannot be submitted to the App Store; a paid Program membership + a real Distribution certificate/profile are required first.
+- **Version bump** — per the Versioning rule above, increment `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` only when the user signals actual delivery readiness, not during this dev session.
+- **Field calibration** — the "Points of Caution" auto-exposure caveat above is still unverified against a real light meter; worth doing before the first release, not just before every future change.
+- **Insta360 Luna Ultra tele aperture** — still unconfirmed (see Seed Camera Profiles table) — verify before relying on it in ASO copy or screenshots.
+
 ## Version Changelog
 | Version | Build | Date | Type | Description |
 |---------|-------|------|------|-------------|
-| 1.0.0 | 1 | TBD | Initial | Initial release |
+| 1.0.0 | 1 | TBD | Initial | Initial release. Renamed from NDAuto to NDeasy (display name "ND Easy"). Added: 8-language localization (en/fr/de/es/it/pt/zh-Hans/ru) with in-app language override; Settings tab (Language, About, Support); app icon; "ideal theoretical filter" shown alongside the owned-filter recommendation (ND2–ND1024 scale); continuous live light measurement (was a single-shot read); camera profiles editable post-creation (rename, change aperture/ISO, add/remove owned filters) with no default filter kit on catalog add; fixed swipe-to-delete on camera profiles; fixed decimal comma/dot parsing on the aperture field; public documentation site (`docs/`, GitHub Pages) and privacy policy. |

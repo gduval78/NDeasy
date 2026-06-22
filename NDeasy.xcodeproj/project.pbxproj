@@ -47,7 +47,7 @@
 		68D51C200AF25930216DC473 /* HeadingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadingProvider.swift; sourceTree = "<group>"; };
 		7700F3267B915E4BCBF4AB4F /* NDMeasureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDMeasureView.swift; sourceTree = "<group>"; };
 		94AFCC447FF1DD0EE7D95FD0 /* SolarCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCalculator.swift; sourceTree = "<group>"; };
-		BC9CD569BB2C58C5F70F199B /* NDeasy.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NDeasy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC9CD569BB2C58C5F70F199B /* ND Easy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ND Easy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2CB223C251D79CAB4364603 /* SeedProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedProfiles.swift; sourceTree = "<group>"; };
 		C90C152F3331D67E63057317 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CA69DC57F4B933BCE54B13DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -146,7 +146,7 @@
 		AB7FD39CA0159AC772803BD7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				BC9CD569BB2C58C5F70F199B /* NDeasy.app */,
+				BC9CD569BB2C58C5F70F199B /* ND Easy.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -179,7 +179,7 @@
 			packageProductDependencies = (
 			);
 			productName = NDeasy;
-			productReference = BC9CD569BB2C58C5F70F199B /* NDeasy.app */;
+			productReference = BC9CD569BB2C58C5F70F199B /* ND Easy.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -190,11 +190,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
-				TargetAttributes = {
-					6DF0A67A5CE3B310A40BDB25 = {
-						DevelopmentTeam = 734BTHL79S;
-					};
-				};
 			};
 			buildConfigurationList = 50ECA8EFD719C269D1C06310 /* Build configuration list for PBXProject "NDeasy" */;
 			developmentRegion = en;
@@ -272,7 +267,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 734BTHL79S;
+				DEVELOPMENT_TEAM = T7V27KW532;
 				INFOPLIST_FILE = NDeasy/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -415,7 +410,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 734BTHL79S;
+				DEVELOPMENT_TEAM = T7V27KW532;
 				INFOPLIST_FILE = NDeasy/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (

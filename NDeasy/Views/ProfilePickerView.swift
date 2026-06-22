@@ -58,29 +58,29 @@ struct ProfilePickerView: View {
     }
 
     private func profileRow(_ profile: CameraProfile) -> some View {
-        Button {
-            profileStore.selectedProfileID = profile.id
-        } label: {
-            HStack {
-                VStack(alignment: .leading) {
-                    Text(profile.displayName)
-                        .foregroundStyle(.primary)
-                    Text(verbatim: "f/\(String(format: "%.1f", profile.aperture)) · ISO \(Int(profile.baseISO)) · \(filtersSummary(profile))")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                if profileStore.selectedProfileID == profile.id {
-                    Image(systemName: "checkmark")
-                        .foregroundStyle(.tint)
-                }
-                Button {
-                    editingProfile = profile
-                } label: {
-                    Image(systemName: "pencil")
-                }
-                .buttonStyle(.borderless)
+        HStack {
+            VStack(alignment: .leading) {
+                Text(profile.displayName)
+                    .foregroundStyle(.primary)
+                Text(verbatim: "f/\(String(format: "%.1f", profile.aperture)) · ISO \(Int(profile.baseISO)) · \(filtersSummary(profile))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
+            Spacer()
+            if profileStore.selectedProfileID == profile.id {
+                Image(systemName: "checkmark")
+                    .foregroundStyle(.tint)
+            }
+            Button {
+                editingProfile = profile
+            } label: {
+                Image(systemName: "pencil")
+            }
+            .buttonStyle(.borderless)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            profileStore.selectedProfileID = profile.id
         }
     }
 
