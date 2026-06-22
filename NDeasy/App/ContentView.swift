@@ -13,6 +13,9 @@ struct ContentView: View {
 
             ProfilePickerView(profileStore: profileStore)
                 .tabItem { Label("Profiles", systemImage: "camera") }
+
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape") }
         }
     }
 }

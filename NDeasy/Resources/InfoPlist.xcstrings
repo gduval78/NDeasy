@@ -1,0 +1,110 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "ND Easy uses the camera to measure ambient light and recommend an ND filter.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy nutzt die Kamera, um das Umgebungslicht zu messen und einen ND-Filter zu empfehlen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy uses the camera to measure ambient light and recommend an ND filter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy utiliza la cámara para medir la luz ambiental y recomendar un filtro ND."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy utilise l'appareil photo pour mesurer la lumière ambiante et recommander un filtre ND."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy utilizza la fotocamera per misurare la luce ambientale e raccomandare un filtro ND."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ND Easy usa a câmera para medir a luz ambiente e recomendar um filtro ND."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy использует камеру для измерения освещенности и рекомендации ND-фильтра."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy 使用相机测量环境光线并推荐合适的 ND 滤镜。"
+          }
+        }
+      }
+    },
+    "ND Easy uses your location and compass heading to calculate the sun's position for the polarizer (CPL) tool.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy nutzt deinen Standort und die Kompassausrichtung, um die Sonnenposition für das Polfilter-Werkzeug (CPL) zu berechnen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy uses your location and compass heading to calculate the sun's position for the polarizer (CPL) tool."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy utiliza tu ubicación y el rumbo de la brújula para calcular la posición del sol para la herramienta de polarizador (CPL)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy utilise votre position et le cap de la boussole pour calculer la position du soleil pour l'outil polariseur (CPL)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy utilizza la tua posizione e la direzione della bussola per calcolare la posizione del sole per lo strumento polarizzatore (CPL)."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ND Easy usa sua localização e a direção da bússola para calcular a posição do sol para a ferramenta de polarizador (CPL)."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy использует ваше местоположение и направление компаса для расчета положения солнца для инструмента поляризационного фильтра (CPL)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ND Easy 使用您的位置和指南针方向来计算太阳位置，以支持偏振镜 (CPL) 工具。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

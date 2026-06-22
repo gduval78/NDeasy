@@ -14,16 +14,25 @@ struct CPLView: View {
                         deviceHeading: heading
                     )
 
-                    Text(reading.effectiveness.rawValue)
+                    Text(reading.effectiveness.labelKey)
                         .font(.title.bold())
 
-                    Text("Sun azimuth: \(reading.sunAzimuth, specifier: "%.0f")°  ·  Your heading: \(reading.deviceHeading, specifier: "%.0f")°")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 4) {
+                        Text("Sun azimuth:")
+                        Text(verbatim: "\(String(format: "%.0f", reading.sunAzimuth))°")
+                        Text("·")
+                        Text("Your heading:")
+                        Text(verbatim: "\(String(format: "%.0f", reading.deviceHeading))°")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
 
-                    Text("Angular difference from sun: \(reading.angularDifference, specifier: "%.0f")°")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 4) {
+                        Text("Angular difference from sun:")
+                        Text(verbatim: "\(String(format: "%.0f", reading.angularDifference))°")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 } else {
                     ContentUnavailableView(
                         "Waiting for location & compass",

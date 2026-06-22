@@ -9,26 +9,36 @@
 /* Begin PBXBuildFile section */
 		0C6E58B64BB9AA03831B2062 /* CPLCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58159E8C926BC346AB6902A3 /* CPLCalculator.swift */; };
 		1C36A169999FC78941BBD089 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D363D84F9FB9A35EC2C538 /* ProfileStore.swift */; };
+		31D1596CFF8C9AF55A108207 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6931E2F75610125751F0CA9 /* LanguageManager.swift */; };
 		42EB153858C16F221151C70B /* NDCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BCD9FE1667EBB12E2E565A /* NDCalculator.swift */; };
 		51609B3245FFC21343576AA7 /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F2D0B6A5B87C3DEB10D044 /* ProfilePickerView.swift */; };
+		5A5776B136679870AD6BACA5 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 321983CE2F2A7D00E26196A9 /* InfoPlist.xcstrings */; };
+		5EA0B3746440D395D67849D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA69DC57F4B933BCE54B13DF /* Assets.xcassets */; };
 		6252CD8EAD456431AB0C472E /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB070C8D4C6D6EBB4962586 /* ProfileEditView.swift */; };
 		775C5F01D3A5C89E9C1B7C88 /* CPLView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D403BAAA5D15BC38CB34F808 /* CPLView.swift */; };
 		864FE70821F7BC9FAB37DB5C /* NDResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D70DC11283A40FA4E719B0 /* NDResultView.swift */; };
 		9514B9D628EAF6D043BB64AB /* SeedProfiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CB223C251D79CAB4364603 /* SeedProfiles.swift */; };
 		97B989886D606C1C537808D1 /* NDeasyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1654B78494E4B208505C63 /* NDeasyApp.swift */; };
+		ABC412CF753838BBBFB49648 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 31091DAEC4C376A50ADA31BF /* Localizable.xcstrings */; };
+		B3D20C308837F08528D2D807 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18235A8E89F435820E42691C /* AppConstants.swift */; };
 		BD11F1D8C6AF408070C78ECD /* CameraProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E65071FFFC7E36193AAD4B5 /* CameraProfile.swift */; };
 		BE9E695E2AEF471A18EB4F04 /* NDMeasureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7700F3267B915E4BCBF4AB4F /* NDMeasureView.swift */; };
 		C5AE81DAA92E323EB53CCE4F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4F9118BDAC3E2D64C02329 /* ContentView.swift */; };
 		C77240B4C9E6682561D2FF05 /* NDFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC5A79606CBFD6D11EBE1C0 /* NDFilter.swift */; };
+		CC0B336A678D6EE231711FE3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4BF20EF991EA64108A5243 /* SettingsView.swift */; };
 		D357C98767FEDEABFC82B903 /* SolarCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AFCC447FF1DD0EE7D95FD0 /* SolarCalculator.swift */; };
 		E4D5F7AF86B0B3388BD89601 /* ExposureMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236D0221947F037B60FE5107 /* ExposureMeter.swift */; };
 		FD1D44C46C777C9B88074182 /* HeadingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D51C200AF25930216DC473 /* HeadingProvider.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		18235A8E89F435820E42691C /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		1E65071FFFC7E36193AAD4B5 /* CameraProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProfile.swift; sourceTree = "<group>"; };
 		236D0221947F037B60FE5107 /* ExposureMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExposureMeter.swift; sourceTree = "<group>"; };
+		31091DAEC4C376A50ADA31BF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		321983CE2F2A7D00E26196A9 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		36BCD9FE1667EBB12E2E565A /* NDCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDCalculator.swift; sourceTree = "<group>"; };
+		3B4BF20EF991EA64108A5243 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3FB070C8D4C6D6EBB4962586 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
 		58159E8C926BC346AB6902A3 /* CPLCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPLCalculator.swift; sourceTree = "<group>"; };
 		58F2D0B6A5B87C3DEB10D044 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
@@ -40,9 +50,11 @@
 		BC9CD569BB2C58C5F70F199B /* NDeasy.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NDeasy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2CB223C251D79CAB4364603 /* SeedProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedProfiles.swift; sourceTree = "<group>"; };
 		C90C152F3331D67E63057317 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CA69DC57F4B933BCE54B13DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CEC5A79606CBFD6D11EBE1C0 /* NDFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDFilter.swift; sourceTree = "<group>"; };
 		D403BAAA5D15BC38CB34F808 /* CPLView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPLView.swift; sourceTree = "<group>"; };
 		D4D363D84F9FB9A35EC2C538 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		D6931E2F75610125751F0CA9 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
 		F9D70DC11283A40FA4E719B0 /* NDResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDResultView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -61,7 +73,10 @@
 		39C36050A5F6CDED55D1C724 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				CA69DC57F4B933BCE54B13DF /* Assets.xcassets */,
 				C90C152F3331D67E63057317 /* Info.plist */,
+				321983CE2F2A7D00E26196A9 /* InfoPlist.xcstrings */,
+				31091DAEC4C376A50ADA31BF /* Localizable.xcstrings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -89,6 +104,7 @@
 		68E08CCD95AA0505648FA63C /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				D6931E2F75610125751F0CA9 /* LanguageManager.swift */,
 				E37AFF4695ABDD17B0DA7482 /* CPL */,
 				5127552312941211FC358853 /* NDMeter */,
 				20EEB5E82C64B6BBD2D0D8A7 /* Profiles */,
@@ -99,6 +115,7 @@
 		6BD010F84AE092BBFF0BFFC3 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				18235A8E89F435820E42691C /* AppConstants.swift */,
 				5B4F9118BDAC3E2D64C02329 /* ContentView.swift */,
 				5C1654B78494E4B208505C63 /* NDeasyApp.swift */,
 			);
@@ -113,6 +130,7 @@
 				F9D70DC11283A40FA4E719B0 /* NDResultView.swift */,
 				3FB070C8D4C6D6EBB4962586 /* ProfileEditView.swift */,
 				58F2D0B6A5B87C3DEB10D044 /* ProfilePickerView.swift */,
+				3B4BF20EF991EA64108A5243 /* SettingsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -151,6 +169,7 @@
 			buildConfigurationList = 299F992AA3070A149BB27B5E /* Build configuration list for PBXNativeTarget "NDeasy" */;
 			buildPhases = (
 				512049008ECDAD2C348AE542 /* Sources */,
+				22F23AB0152A63CE7B81F397 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -182,7 +201,14 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
+				es,
+				fr,
+				it,
+				pt,
+				ru,
+				"zh-Hans",
 			);
 			mainGroup = 9F7886FCDA2377E4C30F6C1B;
 			minimizedProjectReferenceProxies = 1;
@@ -196,17 +222,32 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		22F23AB0152A63CE7B81F397 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5EA0B3746440D395D67849D7 /* Assets.xcassets in Resources */,
+				5A5776B136679870AD6BACA5 /* InfoPlist.xcstrings in Resources */,
+				ABC412CF753838BBBFB49648 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		512049008ECDAD2C348AE542 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B3D20C308837F08528D2D807 /* AppConstants.swift in Sources */,
 				0C6E58B64BB9AA03831B2062 /* CPLCalculator.swift in Sources */,
 				775C5F01D3A5C89E9C1B7C88 /* CPLView.swift in Sources */,
 				BD11F1D8C6AF408070C78ECD /* CameraProfile.swift in Sources */,
 				C5AE81DAA92E323EB53CCE4F /* ContentView.swift in Sources */,
 				E4D5F7AF86B0B3388BD89601 /* ExposureMeter.swift in Sources */,
 				FD1D44C46C777C9B88074182 /* HeadingProvider.swift in Sources */,
+				31D1596CFF8C9AF55A108207 /* LanguageManager.swift in Sources */,
 				42EB153858C16F221151C70B /* NDCalculator.swift in Sources */,
 				C77240B4C9E6682561D2FF05 /* NDFilter.swift in Sources */,
 				BE9E695E2AEF471A18EB4F04 /* NDMeasureView.swift in Sources */,
@@ -216,6 +257,7 @@
 				51609B3245FFC21343576AA7 /* ProfilePickerView.swift in Sources */,
 				1C36A169999FC78941BBD089 /* ProfileStore.swift in Sources */,
 				9514B9D628EAF6D043BB64AB /* SeedProfiles.swift in Sources */,
+				CC0B336A678D6EE231711FE3 /* SettingsView.swift in Sources */,
 				D357C98767FEDEABFC82B903 /* SolarCalculator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

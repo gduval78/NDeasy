@@ -38,7 +38,7 @@ final class ExposureMeter: NSObject {
 
         guard let device = AVCaptureDevice.default(for: .video),
               let input = try? AVCaptureDeviceInput(device: device) else {
-            state = .failed("Camera unavailable")
+            state = .failed(String(localized: "Camera unavailable"))
             session.commitConfiguration()
             return
         }
@@ -67,7 +67,7 @@ final class ExposureMeter: NSObject {
             }
             device.unlockForConfiguration()
         } catch {
-            state = .failed("Unable to configure exposure")
+            state = .failed(String(localized: "Unable to configure exposure"))
             return
         }
 
@@ -132,7 +132,7 @@ final class ExposureMeter: NSObject {
 
         let t = duration.seconds
         guard t > 0, iso > 0 else {
-            state = .failed("Invalid exposure reading")
+            state = .failed(String(localized: "Invalid exposure reading"))
             return
         }
 

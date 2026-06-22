@@ -3,7 +3,32 @@
 **Naming:** internal project/code name is `NDeasy` (no space — required for Swift identifiers, bundle ID `com.gerardduval.NDeasy`, folders). The **App Store display name is "ND Easy" (with a space)** — set via `CFBundleDisplayName` in `Info.plist` and `PRODUCT_NAME` in `project.yml`. Use "ND Easy" in any user-facing or ASO copy; use `NDeasy` in code/file/folder references.
 
 ## Language
-**All app UI strings must be in English.** This includes error messages, labels, subtitles, placeholders, alerts, and button titles. The user communicates in French but the app itself is entirely in English.
+**Write all UI string literals in English** — this is the source language and the xcstrings key. Translations for French (`fr`), German (`de`), Spanish (`es`), Italian (`it`), Portuguese (`pt`), Chinese Simplified (`zh-Hans`), and Russian (`ru`) live in `NDeasy/Resources/Localizable.xcstrings`. The user communicates in French, but English is always the code-level string.
+
+When adding a new user-facing string:
+1. Write the English literal directly in the Swift code (SwiftUI `Text`, `Label`, `Button`, etc. auto-localize string literals).
+2. For `String`-returning contexts (computed properties, ViewModels), use `String(localized: "…")`.
+3. Add FR / DE / ES / IT / PT / ZH-HANS / RU translations to `Localizable.xcstrings`.
+4. Also add translations to `InfoPlist.xcstrings` for any plist-level strings (`NSCameraUsageDescription`, `NSLocationWhenInUseUsageDescription`, etc.).
+
+**Every feature extension must include full localization.** Never ship a new view or string without its 7 translations.
+
+### LanguageManager — critical localization rules
+
+The app uses a custom `LanguageManager` (`NDeasy/Modules/LanguageManager.swift`) that swizzles `Bundle.main` with `LanguageBundle` to intercept `localizedString(forKey:value:table:)`. This works for most cases but has **known limitations** (same as PhotoVideoBackup, which pioneered this pattern):
+
+**`String(localized: key, locale: someLocale)` does NOT reliably bypass `LanguageBundle`** — the `locale:` parameter is often ignored; the result depends on `LanguageManager.selectedCode`, not the locale passed.
+
+**The only reliable way to respect the selected language in a View** is `Text(LocalizedStringKey)` — SwiftUI's `Text` uses `.environment(\.locale, languageManager.currentLocale)` (set at the root in `NDeasyApp`) and bypasses the `LanguageBundle` issue entirely.
+
+**Rules for localized strings in Views:**
+- Prefer `Text("key")` (LocalizedStringKey literal) over `String(localized: "key")` wherever possible.
+- **Never embed a numeric/dynamic interpolation inside a localized `Text` literal** (e.g. `Text("Stops needed: \(value)")`) — Xcode's xcstrings format-placeholder spelling for interpolated arguments is fragile to hand-author and easy to get subtly wrong across 7 languages. Instead split into a plain `LocalizedStringKey` label (no interpolation) + a separate `Text(verbatim:)` for the dynamic value, composed in an `HStack`. See `NDResultView.labeledValue(_:_:)` and `CPLView`'s azimuth/heading rows for the pattern.
+- When a ternary picks between two string literals for a `Text`/`.navigationTitle`, write it as `condition ? Text("A") : Text("B")`, not `Text(condition ? "A" : "B")` — the latter can resolve to the `String` (verbatim) overload instead of `LocalizedStringKey` depending on type inference, silently breaking localization for that string.
+- For verbatim (user-provided or brand-name) strings — camera/device model names, filter labels like "ND8" — use `Text(verbatim: value)` to prevent SwiftUI from treating them as localization keys.
+- `CPLCalculator.Effectiveness.labelKey` returns a `LocalizedStringKey` for use in SwiftUI `Text`, mirroring PhotoVideoBackup's `FolderOrganization.labelKey` pattern — add a `labelKey` computed property to any new `enum` whose cases are shown as `Text` instead of using `.rawValue` directly.
+
+The app language follows the iPhone system language by default. Users can override it in Settings → Language (in-app picker powered by `LanguageManager`).
 
 ## App Concept
 NDeasy measures ambient light through the iPhone camera (used as a light meter) and recommends, among the ND filters the user actually owns, which one to mount on their camera/drone — without requiring them to understand exposure stops.
@@ -21,9 +46,21 @@ NDeasy is a separate app from PhotoVideoBackup (no merge): different usage momen
 **Monetization:** one-time purchase or free — no subscription, consistent with competing utility apps.
 
 ## Documentation
-- User-facing documentation goes in `docs-publish/` — separate git repository published on GitHub Pages
-- Internal documentation (not published) in `Documentation/UserGuide.md`
-- GitHub repo: TBD
+- User-facing documentation is in `docs-publish/` — this is a separate git repository published on GitHub Pages
+- GitHub repo: `git@github.com:gduval78/NDeasy.git`
+- To publish: `cd docs-publish && git add -A && git commit -m "..." && git push origin main`
+- Internal documentation (not published) is in `Documentation/UserGuide.md` — keep it in sync with `docs-publish/index.md`
+- Screenshots are in `docs-publish/images/`
+
+## AppConstants
+`App/AppConstants.swift` centralises app-wide constants:
+```swift
+enum AppConstants {
+    static let supportEmail = "supportndeasy@gmail.com"
+    static let documentationURL = "https://gduval78.github.io/NDeasy/"
+}
+```
+Use `AppConstants.supportEmail` / `AppConstants.documentationURL` everywhere needed (Settings → Support). Never hardcode either inline.
 
 ## Versioning
 - **Always increment the version before any App Store delivery**, without waiting to be asked.
@@ -121,9 +158,11 @@ The profile database is meant to grow over time from user feedback, the way Phot
 ```
 NDeasy/
   App/
-    NDeasyApp.swift
-    ContentView.swift
+    NDeasyApp.swift               — root scene, applies LanguageManager locale override
+    ContentView.swift             — TabView: ND Meter / Polarizer / Profiles / Settings
+    AppConstants.swift            — supportEmail, documentationURL
   Modules/
+    LanguageManager.swift         — Bundle.main swizzle for app-language override (see Language section)
     Profiles/
       CameraProfile.swift
       NDFilter.swift
@@ -141,7 +180,10 @@ NDeasy/
     NDMeasureView.swift           — live camera view + measuring state
     NDResultView.swift            — recommended filter + resulting shutter speed
     CPLView.swift                 — compass-style orientation guidance
+    SettingsView.swift            — Language picker, About, Support
   Resources/
+    Localizable.xcstrings         — UI strings, 8 languages
+    InfoPlist.xcstrings           — usage description strings, 8 languages
 ```
 
 ## Build Command

@@ -1,11 +1,23 @@
 import Foundation
+import SwiftUI
 
 enum CPLCalculator {
     enum Effectiveness: String {
-        case strong = "Strong effect"
-        case moderate = "Moderate effect"
-        case weak = "Weak effect"
-        case none = "No effect"
+        case strong
+        case moderate
+        case weak
+        case none
+
+        // LocalizedStringKey (not String(localized:)) so SwiftUI Text picks up the
+        // app's language override via .environment(\.locale, ...) — see LanguageManager.
+        var labelKey: LocalizedStringKey {
+            switch self {
+            case .strong: "Strong effect"
+            case .moderate: "Moderate effect"
+            case .weak: "Weak effect"
+            case .none: "No effect"
+            }
+        }
     }
 
     struct Reading {

@@ -36,7 +36,11 @@ struct NDMeasureView: View {
                     statusView
 
                     Button(action: toggleMeasuring) {
-                        Text(isMeasuring ? "Stop" : "Point at the scene and measure")
+                        if isMeasuring {
+                            Text("Stop")
+                        } else {
+                            Text("Point at the scene and measure")
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(profileStore.selectedProfile == nil)

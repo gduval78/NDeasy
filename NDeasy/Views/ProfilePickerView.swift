@@ -65,7 +65,7 @@ struct ProfilePickerView: View {
                 VStack(alignment: .leading) {
                     Text(profile.displayName)
                         .foregroundStyle(.primary)
-                    Text("f/\(profile.aperture, specifier: "%.1f") · ISO \(Int(profile.baseISO)) · \(profile.ownedFilters.isEmpty ? "No ND filter" : profile.ownedFilters.map(\.label).joined(separator: ", "))")
+                    Text(verbatim: "f/\(String(format: "%.1f", profile.aperture)) · ISO \(Int(profile.baseISO)) · \(filtersSummary(profile))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -82,5 +82,12 @@ struct ProfilePickerView: View {
                 .buttonStyle(.borderless)
             }
         }
+    }
+
+    private func filtersSummary(_ profile: CameraProfile) -> String {
+        guard !profile.ownedFilters.isEmpty else {
+            return String(localized: "No ND filter")
+        }
+        return profile.ownedFilters.map(\.label).joined(separator: ", ")
     }
 }

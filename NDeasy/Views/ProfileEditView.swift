@@ -54,7 +54,7 @@ struct ProfileEditView: View {
                     }
                 }
             }
-            .navigationTitle(profile == nil ? "New Camera Profile" : "Edit Camera")
+            .navigationTitle(profile == nil ? Text("New Camera Profile") : Text("Edit Camera"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") { dismiss() }

@@ -16,17 +16,17 @@ struct NDResultView: View {
                     .font(.title2.bold())
             }
 
-            Text("Resulting shutter speed: 1/\(Int(1 / recommendation.resultingShutterSeconds)) s")
+            labeledValue("Resulting shutter speed:", "1/\(Int(1 / recommendation.resultingShutterSeconds)) s")
                 .foregroundStyle(.secondary)
 
             if recommendation.stopsNeeded > 0 {
-                Text("\(recommendation.stopsNeeded, specifier: "%.1f") stops needed")
+                labeledValue("Stops needed", String(format: "%.1f", recommendation.stopsNeeded))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
 
             if let theoretical = recommendation.theoreticalFilter {
-                Text("Ideal theoretical filter: \(theoretical.label)")
+                labeledValue("Ideal theoretical filter:", theoretical.label)
                     .font(.caption.bold())
                     .foregroundStyle(.blue)
             }
@@ -55,7 +55,7 @@ struct NDResultView: View {
                 .font(.caption.monospaced())
                 .foregroundStyle(.secondary)
 
-            Text("Camera profile constants — \(profile.displayName)")
+            labeledValue("Camera profile constants —", profile.displayName)
                 .font(.caption.bold())
                 .padding(.top, 4)
             row("Aperture (N)", "f/\(String(format: "%.1f", profile.aperture))")
@@ -74,14 +74,23 @@ struct NDResultView: View {
         .padding(.top, 4)
     }
 
-    private func row(_ label: String, _ value: String) -> some View {
+    private func row(_ label: LocalizedStringKey, _ value: String) -> some View {
         HStack {
             Text(label)
                 .foregroundStyle(.secondary)
             Spacer()
-            Text(value)
+            Text(verbatim: value)
                 .monospacedDigit()
         }
         .font(.caption)
+    }
+
+    /// Keeps the translatable label as a plain LocalizedStringKey (no interpolation,
+    /// so the xcstrings catalog key is stable) and the dynamic value as verbatim text.
+    private func labeledValue(_ label: LocalizedStringKey, _ value: String) -> some View {
+        HStack(spacing: 4) {
+            Text(label)
+            Text(verbatim: value)
+        }
     }
 }
