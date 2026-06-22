@@ -4,7 +4,15 @@
 **All app UI strings must be in English.** This includes error messages, labels, subtitles, placeholders, alerts, and button titles. The user communicates in French but the app itself is entirely in English.
 
 ## App Concept
-TBD — to be filled in once the feature spec is provided.
+NDAuto measures ambient light through the iPhone camera (used as a light meter) and recommends, among the ND filters the user actually owns, which one to mount on their camera/drone — without requiring them to understand exposure stops.
+
+**Differentiation:** no competitor (PhotoPills, ND Filters, Long Exposure Calculator, discontinued PolarPro) does automatic measurement via the camera. They all require manual ISO/shutter input.
+
+**Target audience:** not expert videographers who already know how to calculate ND — the general public who bought a drone/camera with a filter kit included (e.g. Fly More kit) and doesn't know which one to use.
+
+NDAuto is a separate app from PhotoVideoBackup (no merge): different usage moments (before/during shooting vs. after, for backup), isolated risk (the live camera module is younger and shouldn't affect PhotoVideoBackup's stable reviews), and two distinct ASO listings. Cross-promotion is planned between the two apps once published (in-app cross-links only, no shared code).
+
+**Monetization:** one-time purchase or free — no subscription, consistent with competing utility apps.
 
 ## Documentation
 - User-facing documentation goes in `docs-publish/` — separate git repository published on GitHub Pages
@@ -24,9 +32,84 @@ TBD — to be filled in once the feature spec is provided.
 - iOS app written in Swift / SwiftUI
 - Minimum target: iOS 17
 - Architecture: `@Observable` view models, no Combine
+- IAP via StoreKit 2 if monetization needed (one-time unlock, no subscription)
 
 ## Core Features
-TBD
+
+### 1. ND Filter Recommendation (primary feature)
+- Open an `AVCaptureSession` with `AVCaptureDevice` in `.continuousAutoExposure`
+- Wait for auto-exposure to stabilize (`exposureTargetOffset` near 0)
+- Read ISO, `exposureDuration` (shutter speed), and the iPhone lens' fixed aperture
+- Compute scene EV (device-independent):
+  `EV = log2(N²/t) − log2(ISO/100)`
+- Compute the target EV for the user's real camera (its fixed aperture + base ISO) at the desired video shutter speed (180° rule: `1/(2×fps)`)
+- Stops of ND needed = difference in stops between scene EV and target EV
+- Compare this requirement against the filters the user actually owns (a discrete list, not a continuous calculation) → recommend the closest match, show the actual shutter speed obtained with that filter
+
+### 2. Camera/Lens Profiles
+- Profile granularity is per optical module (fixed aperture + base ISO per module), not per device as a whole — some devices (e.g. Insta360 Luna Ultra) expose multiple modules with different specs
+- One-time setup: user picks their model from a preloaded list (aperture/ISO already known); the standard filter kit is suggested automatically based on the model (e.g. Mini 5 Pro → ND8/32/128 by default), editable
+- Field usage: select an existing profile → point the iPhone → result. No input needed at this point
+- Fallback: camera not in the database → manual aperture + base ISO entry
+
+### 3. CPL (Polarizer) Orientation Module — secondary feature, separate tool
+- CPL effectiveness depends on sun/viewing-axis geometry, not on ambient brightness — not a duplicate of the ND module, uses different inputs (compass/GPS/clock instead of camera/AE)
+- Compute solar azimuth/elevation from GPS position + time (standard solar position formula)
+- Read device heading via `CoreLocation` (`CLHeading`)
+- Angular difference between viewing axis and sun → effectiveness rating: strong / weak / none (max effect ~90° from the sun, null facing/away from the sun)
+- Must subtract the CPL's light loss (~1–1.5 stop) from the ND calculation when both filters are stacked
+- No known competitor offers this solar-orientation calculation for CPL — additional product angle
+
+### 4. UV / Black Mist — informational only, no calculation
+- **UV**: negligible optical effect on digital sensors. Static educational content only (lens protection, flare risk on bright point sources)
+- **Black Mist / diffusion**: purely aesthetic, nothing to measure. Static educational content only
+
+## Points of Caution
+- Apple's auto-exposure algorithm optimizes for "a well-exposed photo," not for a neutral light-meter-style reading — calibration must be validated in the field (comparison against a real light meter)
+- Handle ISO/shutter min-max bounds and behavior in very low light
+- On multi-lens iPhones, correctly identify which camera/lens is active
+
+## Data Model
+
+```swift
+struct CameraProfile: Identifiable, Codable {
+    let id: UUID
+    var deviceName: String       // e.g. "DJI Mini 5 Pro"
+    var lensLabel: String?       // e.g. "Wide", "Tele" — nil if single lens
+    var aperture: Double         // fixed f-number, e.g. 2.8
+    var baseISO: Double          // base ISO, e.g. 100
+    var defaultFilterKit: [NDFilter]
+}
+
+struct NDFilter: Identifiable, Codable, Hashable {
+    let id: UUID
+    var stops: Double            // e.g. ND8 = 3 stops, ND32 = 5 stops, ND128 = 7 stops
+    var label: String            // e.g. "ND8"
+}
+
+struct CPLReading {
+    var sunAzimuth: Double       // degrees
+    var sunElevation: Double     // degrees
+    var deviceHeading: Double    // degrees, compass
+    var angularDifference: Double
+    var effectiveness: Effectiveness
+
+    enum Effectiveness { case strong, weak, none }
+}
+```
+
+## Seed Camera Profiles (priority coverage)
+| Device | Lens | Aperture | Base ISO | Default kit |
+|---|---|---|---|---|
+| DJI Mini 3 Pro | — | f/1.7 | 100 | ND8 / ND16 / ND32 |
+| DJI Mini 5 Pro | — | f/1.7 | 100 | ND8 / ND32 / ND128 |
+| Insta360 X5 | — (dual fisheye, identical specs) | f/2.2 | 100 | ND8 / ND16 / ND32 |
+| Insta360 Luna Ultra | Wide | f/2.0 | 100 | ND8 / ND32 / ND128 |
+| Insta360 Luna Ultra | Tele | f/2.0–2.8 (⚠️ unconfirmed, verify before shipping) | 100 | ND8 / ND32 / ND128 |
+
+⚠️ **Unconfirmed before implementation:** Luna Ultra tele aperture spec, and whether the ND filter mounts per-module or on a single shared mount. Verify via Insta360's site / field test before finalizing the lens-selection UI.
+
+The profile database is meant to grow over time from user feedback, the way PhotoPills grew its camera body database.
 
 ## Module Architecture (planned)
 ```
@@ -35,7 +118,23 @@ NDAuto/
     NDAutoApp.swift
     ContentView.swift
   Modules/
+    Profiles/
+      CameraProfile.swift
+      NDFilter.swift
+      ProfileStore.swift          — persistence (JSON/UserDefaults), seed data
+    NDMeter/
+      ExposureMeter.swift         — AVCaptureSession, AE stabilization, EV read
+      NDCalculator.swift          — EV math, stops needed, filter matching
+    CPL/
+      SolarCalculator.swift       — azimuth/elevation from GPS + time
+      HeadingProvider.swift       — CoreLocation heading
+      CPLCalculator.swift         — angular diff, effectiveness rating
   Views/
+    ProfilePickerView.swift
+    ProfileEditView.swift         — manual aperture/ISO fallback, kit editing
+    NDMeasureView.swift           — live camera view + measuring state
+    NDResultView.swift            — recommended filter + resulting shutter speed
+    CPLView.swift                 — compass-style orientation guidance
   Resources/
 ```
 
@@ -48,6 +147,11 @@ xcodebuild -project NDAuto.xcodeproj -scheme NDAuto \
 ```
 - **BUILD SUCCEEDED** = good to go
 - LSP diagnostics in the editor (e.g. "No such module 'UIKit'") are often false positives — trust `xcodebuild`, not LSP
+- Note: the camera/AE-stabilization logic in `ExposureMeter` cannot be meaningfully exercised in the Simulator (no real camera/exposure hardware) — verify that path on a physical device.
+
+## PhotoVideoBackup Relationship
+- Separate app, separate ASO listing, no shared code or dependency
+- Cross-promotion planned via in-app links once both apps are published
 
 ## Version Changelog
 | Version | Build | Date | Type | Description |

@@ -18,6 +18,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>NDAuto uses the camera to measure ambient light and recommend an ND filter.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>NDAuto uses your location and compass heading to calculate the sun's position for the polarizer (CPL) tool.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
