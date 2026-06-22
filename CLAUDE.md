@@ -46,11 +46,12 @@ NDeasy is a separate app from PhotoVideoBackup (no merge): different usage momen
 **Monetization:** one-time purchase or free — no subscription, consistent with competing utility apps.
 
 ## Documentation
-- User-facing documentation is in `docs-publish/` — this is a separate git repository published on GitHub Pages
-- GitHub repo: `git@github.com:gduval78/NDeasy.git`
-- To publish: `cd docs-publish && git add -A && git commit -m "..." && git push origin main`
-- Internal documentation (not published) is in `Documentation/UserGuide.md` — keep it in sync with `docs-publish/index.md`
-- Screenshots are in `docs-publish/images/`
+- User-facing documentation is in `docs/` at the repo root — published via GitHub Pages directly from this same repo (Settings → Pages → branch `main`, path `/docs`; GitHub Pages only allows `/` or `/docs` as the source path, not arbitrary folder names)
+- GitHub repo: `git@github.com:gduval78/NDeasy.git` — same repo as the app code, no submodule
+- Live site: `https://gduval78.github.io/NDeasy/`
+- To publish: commit and push `docs/` changes like any other file in this repo
+- Internal documentation (not published) is in `Documentation/UserGuide.md` — keep it in sync with `docs/index.md`
+- Screenshots are in `docs/images/`
 
 ## AppConstants
 `App/AppConstants.swift` centralises app-wide constants:
