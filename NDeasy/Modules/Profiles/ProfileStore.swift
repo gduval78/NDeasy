@@ -3,7 +3,7 @@ import Observation
 
 @Observable
 final class ProfileStore {
-    private static let storageKey = "NDAuto.customProfiles"
+    private static let storageKey = "NDeasy.customProfiles"
 
     var seedProfiles: [CameraProfile] = SeedProfiles.all
     var customProfiles: [CameraProfile] = []
@@ -22,6 +22,21 @@ final class ProfileStore {
     func addCustomProfile(_ profile: CameraProfile) {
         customProfiles.append(profile)
         saveCustomProfiles()
+    }
+
+    /// Adds a camera from the preloaded catalog to "my cameras", as a new profile
+    /// with no ND filters — the user picks the model, then adds the filters they
+    /// actually own themselves.
+    func addCameraFromCatalog(_ seed: CameraProfile) {
+        let profile = CameraProfile(
+            deviceName: seed.deviceName,
+            lensLabel: seed.lensLabel,
+            aperture: seed.aperture,
+            baseISO: seed.baseISO,
+            ownedFilters: []
+        )
+        addCustomProfile(profile)
+        selectedProfileID = profile.id
     }
 
     func updateProfile(_ profile: CameraProfile) {

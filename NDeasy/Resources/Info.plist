@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>NDAuto</string>
+	<string>ND Easy</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -19,9 +19,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>NDAuto uses the camera to measure ambient light and recommend an ND filter.</string>
+	<string>ND Easy uses the camera to measure ambient light and recommend an ND filter.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>NDAuto uses your location and compass heading to calculate the sun's position for the polarizer (CPL) tool.</string>
+	<string>ND Easy uses your location and compass heading to calculate the sun's position for the polarizer (CPL) tool.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

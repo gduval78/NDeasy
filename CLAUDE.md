@@ -1,16 +1,22 @@
-# NDAuto — Project Rules for Claude
+# NDeasy — Project Rules for Claude
+
+**Naming:** internal project/code name is `NDeasy` (no space — required for Swift identifiers, bundle ID `com.gerardduval.NDeasy`, folders). The **App Store display name is "ND Easy" (with a space)** — set via `CFBundleDisplayName` in `Info.plist` and `PRODUCT_NAME` in `project.yml`. Use "ND Easy" in any user-facing or ASO copy; use `NDeasy` in code/file/folder references.
 
 ## Language
 **All app UI strings must be in English.** This includes error messages, labels, subtitles, placeholders, alerts, and button titles. The user communicates in French but the app itself is entirely in English.
 
 ## App Concept
-NDAuto measures ambient light through the iPhone camera (used as a light meter) and recommends, among the ND filters the user actually owns, which one to mount on their camera/drone — without requiring them to understand exposure stops.
+NDeasy measures ambient light through the iPhone camera (used as a light meter) and recommends, among the ND filters the user actually owns, which one to mount on their camera/drone — without requiring them to understand exposure stops.
 
-**Differentiation:** no competitor (PhotoPills, ND Filters, Long Exposure Calculator, discontinued PolarPro) does automatic measurement via the camera. They all require manual ISO/shutter input.
+**Differentiation:** PhotoPills, ND Filters, Long Exposure Calculator, and discontinued PolarPro all require manual ISO/shutter input — no automatic camera measurement.
+
+⚠️ **Direct competitor confirmed (2026-06):** **ND Meter by Camera Butter** (free, iOS + Android) already does camera-based automatic light measurement and recommends ND strength + shutter + ISO, explicitly targeting drones/action cams/GoPro — the same audience as ND Easy. Camera Butter also sells DJI/FPV ND filters, giving them a product-line tie-in we don't have. Remaining differentiation to validate/lean into: per-model camera profiles with real aperture/base ISO (not generic), recommending only among filters the user actually owns (not a theoretical range), and the CPL solar-orientation module — confirm Camera Butter doesn't already cover these before finalizing ASO copy.
+
+AutoND (camera-based graduated ND calculator for landscape photography, dynamic-range driven) is a weaker/adjacent competitor — different niche (static landscape photography vs. drone/action video), no fps/180°-rule logic, no camera profiles. Low overlap risk.
 
 **Target audience:** not expert videographers who already know how to calculate ND — the general public who bought a drone/camera with a filter kit included (e.g. Fly More kit) and doesn't know which one to use.
 
-NDAuto is a separate app from PhotoVideoBackup (no merge): different usage moments (before/during shooting vs. after, for backup), isolated risk (the live camera module is younger and shouldn't affect PhotoVideoBackup's stable reviews), and two distinct ASO listings. Cross-promotion is planned between the two apps once published (in-app cross-links only, no shared code).
+NDeasy is a separate app from PhotoVideoBackup (no merge): different usage moments (before/during shooting vs. after, for backup), isolated risk (the live camera module is younger and shouldn't affect PhotoVideoBackup's stable reviews), and two distinct ASO listings. Cross-promotion is planned between the two apps once published (in-app cross-links only, no shared code).
 
 **Monetization:** one-time purchase or free — no subscription, consistent with competing utility apps.
 
@@ -21,7 +27,7 @@ NDAuto is a separate app from PhotoVideoBackup (no merge): different usage momen
 
 ## Versioning
 - **Always increment the version before any App Store delivery**, without waiting to be asked.
-- Version numbers are in `NDAuto.xcodeproj/project.pbxproj` (both Debug and Release configurations).
+- Version numbers are in `NDeasy.xcodeproj/project.pbxproj` (both Debug and Release configurations).
 - Rules:
   - Bug fix or minor change → increment patch: `1.0.0` → `1.0.1`
   - New feature → increment minor: `1.0.1` → `1.1.0`
@@ -113,9 +119,9 @@ The profile database is meant to grow over time from user feedback, the way Phot
 
 ## Module Architecture (planned)
 ```
-NDAuto/
+NDeasy/
   App/
-    NDAutoApp.swift
+    NDeasyApp.swift
     ContentView.swift
   Modules/
     Profiles/
@@ -141,7 +147,7 @@ NDAuto/
 ## Build Command
 To verify compilation before reporting a fix as done, always run:
 ```bash
-xcodebuild -project NDAuto.xcodeproj -scheme NDAuto \
+xcodebuild -project NDeasy.xcodeproj -scheme NDeasy \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build \
   2>&1 | grep -E "error:|warning:|BUILD SUCCEEDED|BUILD FAILED"
 ```

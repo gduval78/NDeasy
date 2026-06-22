@@ -1,4 +1,4 @@
-name: NDAuto
+name: NDeasy
 options:
   bundleIdPrefix: com.gerardduval
   deploymentTarget:
@@ -7,18 +7,19 @@ options:
   createIntermediateGroups: true
 
 targets:
-  NDAuto:
+  NDeasy:
     type: application
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      - path: NDAuto
+      - path: NDeasy
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.gerardduval.NDAuto
+        PRODUCT_BUNDLE_IDENTIFIER: com.gerardduval.NDeasy
+        PRODUCT_NAME: "ND Easy"
         SWIFT_VERSION: "6.0"
-        DEVELOPMENT_TEAM: ""
-        INFOPLIST_FILE: NDAuto/Resources/Info.plist
+        DEVELOPMENT_TEAM: "734BTHL79S"
+        INFOPLIST_FILE: NDeasy/Resources/Info.plist
         CURRENT_PROJECT_VERSION: 1
         MARKETING_VERSION: 1.0.0
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

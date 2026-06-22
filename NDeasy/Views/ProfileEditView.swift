@@ -1,17 +1,28 @@
 import SwiftUI
 
 struct ProfileEditView: View {
+    var profile: CameraProfile?
     var onSave: (CameraProfile) -> Void
 
     @Environment(\.dismiss) private var dismiss
 
-    @State private var deviceName = ""
-    @State private var lensLabel = ""
-    @State private var aperture = ""
-    @State private var baseISO = "100"
-    @State private var selectedFilters: Set<NDFilter> = []
+    @State private var deviceName: String
+    @State private var lensLabel: String
+    @State private var aperture: String
+    @State private var baseISO: String
+    @State private var selectedFilters: Set<NDFilter>
 
-    private let availableFilters: [NDFilter] = [.nd8, .nd16, .nd32, .nd128]
+    private let availableFilters: [NDFilter] = NDFilter.theoreticalScale
+
+    init(profile: CameraProfile? = nil, onSave: @escaping (CameraProfile) -> Void) {
+        self.profile = profile
+        self.onSave = onSave
+        _deviceName = State(initialValue: profile?.deviceName ?? "")
+        _lensLabel = State(initialValue: profile?.lensLabel ?? "")
+        _aperture = State(initialValue: profile.map { String($0.aperture) } ?? "")
+        _baseISO = State(initialValue: profile.map { String($0.baseISO) } ?? "100")
+        _selectedFilters = State(initialValue: Set(profile?.ownedFilters ?? []))
+    }
 
     var body: some View {
         NavigationStack {
@@ -43,7 +54,7 @@ struct ProfileEditView: View {
                     }
                 }
             }
-            .navigationTitle("New Camera Profile")
+            .navigationTitle(profile == nil ? "New Camera Profile" : "Edit Camera")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") { dismiss() }
@@ -70,14 +81,15 @@ struct ProfileEditView: View {
 
     private func save() {
         guard let apertureValue = Double(aperture), let isoValue = Double(baseISO) else { return }
-        let profile = CameraProfile(
+        let updated = CameraProfile(
+            id: profile?.id ?? UUID(),
             deviceName: deviceName,
             lensLabel: lensLabel.isEmpty ? nil : lensLabel,
             aperture: apertureValue,
             baseISO: isoValue,
             ownedFilters: selectedFilters.sorted { $0.stops < $1.stops }
         )
-        onSave(profile)
+        onSave(updated)
         dismiss()
     }
 }

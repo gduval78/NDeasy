@@ -1,0 +1,418 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0C6E58B64BB9AA03831B2062 /* CPLCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58159E8C926BC346AB6902A3 /* CPLCalculator.swift */; };
+		1C36A169999FC78941BBD089 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D363D84F9FB9A35EC2C538 /* ProfileStore.swift */; };
+		42EB153858C16F221151C70B /* NDCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BCD9FE1667EBB12E2E565A /* NDCalculator.swift */; };
+		51609B3245FFC21343576AA7 /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F2D0B6A5B87C3DEB10D044 /* ProfilePickerView.swift */; };
+		6252CD8EAD456431AB0C472E /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB070C8D4C6D6EBB4962586 /* ProfileEditView.swift */; };
+		775C5F01D3A5C89E9C1B7C88 /* CPLView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D403BAAA5D15BC38CB34F808 /* CPLView.swift */; };
+		864FE70821F7BC9FAB37DB5C /* NDResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D70DC11283A40FA4E719B0 /* NDResultView.swift */; };
+		9514B9D628EAF6D043BB64AB /* SeedProfiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CB223C251D79CAB4364603 /* SeedProfiles.swift */; };
+		97B989886D606C1C537808D1 /* NDeasyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1654B78494E4B208505C63 /* NDeasyApp.swift */; };
+		BD11F1D8C6AF408070C78ECD /* CameraProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E65071FFFC7E36193AAD4B5 /* CameraProfile.swift */; };
+		BE9E695E2AEF471A18EB4F04 /* NDMeasureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7700F3267B915E4BCBF4AB4F /* NDMeasureView.swift */; };
+		C5AE81DAA92E323EB53CCE4F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4F9118BDAC3E2D64C02329 /* ContentView.swift */; };
+		C77240B4C9E6682561D2FF05 /* NDFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC5A79606CBFD6D11EBE1C0 /* NDFilter.swift */; };
+		D357C98767FEDEABFC82B903 /* SolarCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AFCC447FF1DD0EE7D95FD0 /* SolarCalculator.swift */; };
+		E4D5F7AF86B0B3388BD89601 /* ExposureMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236D0221947F037B60FE5107 /* ExposureMeter.swift */; };
+		FD1D44C46C777C9B88074182 /* HeadingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D51C200AF25930216DC473 /* HeadingProvider.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1E65071FFFC7E36193AAD4B5 /* CameraProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProfile.swift; sourceTree = "<group>"; };
+		236D0221947F037B60FE5107 /* ExposureMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExposureMeter.swift; sourceTree = "<group>"; };
+		36BCD9FE1667EBB12E2E565A /* NDCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDCalculator.swift; sourceTree = "<group>"; };
+		3FB070C8D4C6D6EBB4962586 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		58159E8C926BC346AB6902A3 /* CPLCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPLCalculator.swift; sourceTree = "<group>"; };
+		58F2D0B6A5B87C3DEB10D044 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilePickerView.swift; sourceTree = "<group>"; };
+		5B4F9118BDAC3E2D64C02329 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5C1654B78494E4B208505C63 /* NDeasyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDeasyApp.swift; sourceTree = "<group>"; };
+		68D51C200AF25930216DC473 /* HeadingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadingProvider.swift; sourceTree = "<group>"; };
+		7700F3267B915E4BCBF4AB4F /* NDMeasureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDMeasureView.swift; sourceTree = "<group>"; };
+		94AFCC447FF1DD0EE7D95FD0 /* SolarCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCalculator.swift; sourceTree = "<group>"; };
+		BC9CD569BB2C58C5F70F199B /* NDeasy.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NDeasy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C2CB223C251D79CAB4364603 /* SeedProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedProfiles.swift; sourceTree = "<group>"; };
+		C90C152F3331D67E63057317 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		CEC5A79606CBFD6D11EBE1C0 /* NDFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDFilter.swift; sourceTree = "<group>"; };
+		D403BAAA5D15BC38CB34F808 /* CPLView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPLView.swift; sourceTree = "<group>"; };
+		D4D363D84F9FB9A35EC2C538 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		F9D70DC11283A40FA4E719B0 /* NDResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NDResultView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		20EEB5E82C64B6BBD2D0D8A7 /* Profiles */ = {
+			isa = PBXGroup;
+			children = (
+				1E65071FFFC7E36193AAD4B5 /* CameraProfile.swift */,
+				CEC5A79606CBFD6D11EBE1C0 /* NDFilter.swift */,
+				D4D363D84F9FB9A35EC2C538 /* ProfileStore.swift */,
+				C2CB223C251D79CAB4364603 /* SeedProfiles.swift */,
+			);
+			path = Profiles;
+			sourceTree = "<group>";
+		};
+		39C36050A5F6CDED55D1C724 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C90C152F3331D67E63057317 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5127552312941211FC358853 /* NDMeter */ = {
+			isa = PBXGroup;
+			children = (
+				236D0221947F037B60FE5107 /* ExposureMeter.swift */,
+				36BCD9FE1667EBB12E2E565A /* NDCalculator.swift */,
+			);
+			path = NDMeter;
+			sourceTree = "<group>";
+		};
+		5C01D02A3F0FD6103F19B8AD /* NDeasy */ = {
+			isa = PBXGroup;
+			children = (
+				6BD010F84AE092BBFF0BFFC3 /* App */,
+				68E08CCD95AA0505648FA63C /* Modules */,
+				39C36050A5F6CDED55D1C724 /* Resources */,
+				7B6F7BB6DD7D5A9929DE8EE8 /* Views */,
+			);
+			path = NDeasy;
+			sourceTree = "<group>";
+		};
+		68E08CCD95AA0505648FA63C /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				E37AFF4695ABDD17B0DA7482 /* CPL */,
+				5127552312941211FC358853 /* NDMeter */,
+				20EEB5E82C64B6BBD2D0D8A7 /* Profiles */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		6BD010F84AE092BBFF0BFFC3 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5B4F9118BDAC3E2D64C02329 /* ContentView.swift */,
+				5C1654B78494E4B208505C63 /* NDeasyApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7B6F7BB6DD7D5A9929DE8EE8 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D403BAAA5D15BC38CB34F808 /* CPLView.swift */,
+				7700F3267B915E4BCBF4AB4F /* NDMeasureView.swift */,
+				F9D70DC11283A40FA4E719B0 /* NDResultView.swift */,
+				3FB070C8D4C6D6EBB4962586 /* ProfileEditView.swift */,
+				58F2D0B6A5B87C3DEB10D044 /* ProfilePickerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9F7886FCDA2377E4C30F6C1B = {
+			isa = PBXGroup;
+			children = (
+				5C01D02A3F0FD6103F19B8AD /* NDeasy */,
+				AB7FD39CA0159AC772803BD7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AB7FD39CA0159AC772803BD7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC9CD569BB2C58C5F70F199B /* NDeasy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E37AFF4695ABDD17B0DA7482 /* CPL */ = {
+			isa = PBXGroup;
+			children = (
+				58159E8C926BC346AB6902A3 /* CPLCalculator.swift */,
+				68D51C200AF25930216DC473 /* HeadingProvider.swift */,
+				94AFCC447FF1DD0EE7D95FD0 /* SolarCalculator.swift */,
+			);
+			path = CPL;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6DF0A67A5CE3B310A40BDB25 /* NDeasy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 299F992AA3070A149BB27B5E /* Build configuration list for PBXNativeTarget "NDeasy" */;
+			buildPhases = (
+				512049008ECDAD2C348AE542 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NDeasy;
+			packageProductDependencies = (
+			);
+			productName = NDeasy;
+			productReference = BC9CD569BB2C58C5F70F199B /* NDeasy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4573A38F6CD1169E7B3D619E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6DF0A67A5CE3B310A40BDB25 = {
+						DevelopmentTeam = 734BTHL79S;
+					};
+				};
+			};
+			buildConfigurationList = 50ECA8EFD719C269D1C06310 /* Build configuration list for PBXProject "NDeasy" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9F7886FCDA2377E4C30F6C1B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AB7FD39CA0159AC772803BD7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6DF0A67A5CE3B310A40BDB25 /* NDeasy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		512049008ECDAD2C348AE542 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C6E58B64BB9AA03831B2062 /* CPLCalculator.swift in Sources */,
+				775C5F01D3A5C89E9C1B7C88 /* CPLView.swift in Sources */,
+				BD11F1D8C6AF408070C78ECD /* CameraProfile.swift in Sources */,
+				C5AE81DAA92E323EB53CCE4F /* ContentView.swift in Sources */,
+				E4D5F7AF86B0B3388BD89601 /* ExposureMeter.swift in Sources */,
+				FD1D44C46C777C9B88074182 /* HeadingProvider.swift in Sources */,
+				42EB153858C16F221151C70B /* NDCalculator.swift in Sources */,
+				C77240B4C9E6682561D2FF05 /* NDFilter.swift in Sources */,
+				BE9E695E2AEF471A18EB4F04 /* NDMeasureView.swift in Sources */,
+				864FE70821F7BC9FAB37DB5C /* NDResultView.swift in Sources */,
+				97B989886D606C1C537808D1 /* NDeasyApp.swift in Sources */,
+				6252CD8EAD456431AB0C472E /* ProfileEditView.swift in Sources */,
+				51609B3245FFC21343576AA7 /* ProfilePickerView.swift in Sources */,
+				1C36A169999FC78941BBD089 /* ProfileStore.swift in Sources */,
+				9514B9D628EAF6D043BB64AB /* SeedProfiles.swift in Sources */,
+				D357C98767FEDEABFC82B903 /* SolarCalculator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1587C26E2E3C0A6A2B350A3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 734BTHL79S;
+				INFOPLIST_FILE = NDeasy/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gerardduval.NDeasy;
+				PRODUCT_NAME = "ND Easy";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AF3C3EB4E75F208E163D541B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D28A2A328ADB1E6479610DD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E5E687A84BA346FC88161A8D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 734BTHL79S;
+				INFOPLIST_FILE = NDeasy/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gerardduval.NDeasy;
+				PRODUCT_NAME = "ND Easy";
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		299F992AA3070A149BB27B5E /* Build configuration list for PBXNativeTarget "NDeasy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1587C26E2E3C0A6A2B350A3F /* Debug */,
+				E5E687A84BA346FC88161A8D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		50ECA8EFD719C269D1C06310 /* Build configuration list for PBXProject "NDeasy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF3C3EB4E75F208E163D541B /* Debug */,
+				D28A2A328ADB1E6479610DD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4573A38F6CD1169E7B3D619E /* Project object */;
+}
