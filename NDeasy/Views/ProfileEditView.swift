@@ -31,11 +31,15 @@ struct ProfileEditView: View {
                     TextField("Device name", text: $deviceName)
                     TextField("Lens label (optional)", text: $lensLabel)
                 }
-                Section("Optics") {
+                Section {
                     TextField("Aperture (f-number)", text: $aperture)
                         .keyboardType(.decimalPad)
                     TextField("Base ISO", text: $baseISO)
                         .keyboardType(.numberPad)
+                } header: {
+                    Text("Optics")
+                } footer: {
+                    Text("Base ISO is the lowest ISO value available in your camera's manual mode — usually 100. Check your camera app's manual/pro mode or your device's spec sheet.")
                 }
                 Section("Owned ND filters") {
                     ForEach(availableFilters) { filter in

@@ -18,4 +18,4 @@ ND Easy is available in English, French, German, Spanish, Italian, Portuguese, C
 
 ## Support
 
-Questions or feedback? Settings → Support → Contact Support, or email supportndeasy@gmail.com.
+Questions or feedback? Settings → Support → Contact Support, or email supportndeasy@icloud.com.

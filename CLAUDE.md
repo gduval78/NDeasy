@@ -1,6 +1,6 @@
 # NDeasy — Project Rules for Claude
 
-**Naming:** internal project/code name is `NDeasy` (no space — required for Swift identifiers, bundle ID `com.gerardduval.NDeasy`, folders). The **App Store display name is "ND Easy" (with a space)** — set via `CFBundleDisplayName` in `Info.plist` and `PRODUCT_NAME` in `project.yml`. Use "ND Easy" in any user-facing or ASO copy; use `NDeasy` in code/file/folder references.
+**Naming:** internal project/code name is `NDeasy` (no space — required for Swift identifiers, bundle ID `gduvalsc.NDEasy`, folders). The **App Store display name is "ND Easy" (with a space)** — set via `CFBundleDisplayName` in `Info.plist` and `PRODUCT_NAME` in `project.yml`. Use "ND Easy" in any user-facing or ASO copy; use `NDeasy` in code/file/folder references.
 
 ## Language
 **Write all UI string literals in English** — this is the source language and the xcstrings key. Translations for French (`fr`), German (`de`), Spanish (`es`), Italian (`it`), Portuguese (`pt`), Chinese Simplified (`zh-Hans`), and Russian (`ru`) live in `NDeasy/Resources/Localizable.xcstrings`. The user communicates in French, but English is always the code-level string.
@@ -57,11 +57,13 @@ NDeasy is a separate app from PhotoVideoBackup (no merge): different usage momen
 `App/AppConstants.swift` centralises app-wide constants:
 ```swift
 enum AppConstants {
-    static let supportEmail = "supportndeasy@gmail.com"
+    static let supportEmail = "supportndeasy@icloud.com"
     static let documentationURL = "https://gduval78.github.io/NDeasy/"
+    static let supportAppName = "NDeasy"        // routing token for the support agent
+    // + supportMetaBlock() / supportMailtoURL() : structured Contact-Support mail
 }
 ```
-Use `AppConstants.supportEmail` / `AppConstants.documentationURL` everywhere needed (Settings → Support). Never hardcode either inline.
+Use `AppConstants.supportEmail` / `AppConstants.documentationURL` everywhere needed (Settings → Support). Never hardcode either inline. The Settings "Contact Support" button opens `AppConstants.supportMailtoURL()`.
 
 ## Versioning
 - **Always increment the version before any App Store delivery**, without waiting to be asked.
@@ -71,6 +73,12 @@ Use `AppConstants.supportEmail` / `AppConstants.documentationURL` everywhere nee
   - New feature → increment minor: `1.0.1` → `1.1.0`
   - Major redesign → increment major: `1.1.0` → `2.0.0`
 - Always increment `CURRENT_PROJECT_VERSION` (build number) by 1 at the same time.
+- **Support agent — shipped in 1.1.0 (2026-08-06):** `AppConstants` now
+  composes a **structured Contact-Support email** — subject `[Support:NDeasy]` +
+  a `SUPPORT-META` block (app/version/build/device/iOS/language) via
+  `supportMetaBlock()` / `supportMailtoURL()` — so a shared support agent can
+  auto-triage and draft replies. Bumped to `1.1.0` (build 2). (Same change
+  shipped in PhotoVideoBackup 2.4.0 and in Qroko.)
 
 ## Codebase
 - iOS app written in Swift / SwiftUI
@@ -206,7 +214,7 @@ xcodebuild -project NDeasy.xcodeproj -scheme NDeasy \
 - Note: the camera/AE-stabilization logic in `ExposureMeter` cannot be meaningfully exercised in the Simulator (no real camera/exposure hardware) — verify that path on a physical device.
 
 ### Device builds via CLI — recurring signing issue
-Every `xcodegen generate` rewrites `project.pbxproj` from scratch, which wipes any signing state Xcode had cached for the device destination. Building for the physical iPhone via `xcodebuild ... -allowProvisioningUpdates` right after a `xcodegen generate` reliably fails with `No Account for Team "734BTHL79S"` / `No profiles for 'com.gerardduval.NDeasy' were found`, even though the same command worked minutes earlier. **Fix:** open `NDeasy.xcodeproj` in Xcode (`open NDeasy.xcodeproj`), select the NDeasy target → Signing & Capabilities, confirm the team `gduvalsc@gmail.com` is selected, and click Run (▶) once from Xcode itself. After that one GUI build, `xcodebuild` from the CLI works again until the next `xcodegen generate`. Installing/launching after a successful CLI build:
+Every `xcodegen generate` rewrites `project.pbxproj` from scratch, which wipes any signing state Xcode had cached for the device destination. Building for the physical iPhone via `xcodebuild ... -allowProvisioningUpdates` right after a `xcodegen generate` reliably fails with `No Account for Team "734BTHL79S"` / `No profiles for 'gduvalsc.NDEasy' were found`, even though the same command worked minutes earlier. **Fix:** open `NDeasy.xcodeproj` in Xcode (`open NDeasy.xcodeproj`), select the NDeasy target → Signing & Capabilities, confirm the team `gduvalsc@gmail.com` is selected, and click Run (▶) once from Xcode itself. After that one GUI build, `xcodebuild` from the CLI works again until the next `xcodegen generate`. Installing/launching after a successful CLI build:
 ```bash
 xcrun devicectl device install app --device <device-id> "<DerivedData path>/ND Easy.app"
 xcrun devicectl device process launch --device <device-id> <bundle-id>
@@ -219,7 +227,7 @@ Note the **installed bundle ID may differ** from `PRODUCT_BUNDLE_IDENTIFIER` whe
 
 ## App Store delivery — what's done vs. still needed
 Done:
-- Bundle ID `com.gerardduval.NDeasy`, display name "ND Easy", app icon, 8-language localization, privacy policy live at `https://gduval78.github.io/NDeasy/privacy-policy.html`.
+- Bundle ID `gduvalsc.NDEasy`, display name "ND Easy", app icon, 8-language localization, privacy policy live at `https://gduval78.github.io/NDeasy/privacy-policy.html`.
 
 Still needed before submission (none of this can be done by Claude alone — flag to the user):
 - **App Store Connect listing**: create the app record, screenshots (per device size), ASO copy (title/subtitle/keywords/description) informed by the competitor analysis above, App Privacy questionnaire (camera + location usage, no data collected/transmitted per the privacy policy).
@@ -231,4 +239,5 @@ Still needed before submission (none of this can be done by Claude alone — fla
 ## Version Changelog
 | Version | Build | Date | Type | Description |
 |---------|-------|------|------|-------------|
+| 1.1.0 | 2 | 2026-08-06 | Feature | Structured Contact-Support email for the shared support agent — subject `[Support:NDeasy]` + `SUPPORT-META` block (app/version/build/device/iOS/language) via `AppConstants.supportMetaBlock()` / `supportMailtoURL()`. Also: support email changed to `supportndeasy@icloud.com` (app + docs + privacy policy); Base ISO footer hint on the profile edit sheet; corrected bundle ID casing to `gduvalsc.NDEasy` in docs. |
 | 1.0.0 | 1 | TBD | Initial | Initial release. Renamed from NDAuto to NDeasy (display name "ND Easy"). Added: 8-language localization (en/fr/de/es/it/pt/zh-Hans/ru) with in-app language override; Settings tab (Language, About, Support); app icon; "ideal theoretical filter" shown alongside the owned-filter recommendation (ND2–ND1024 scale); continuous live light measurement (was a single-shot read); camera profiles editable post-creation (rename, change aperture/ISO, add/remove owned filters) with no default filter kit on catalog add; fixed swipe-to-delete on camera profiles; fixed decimal comma/dot parsing on the aperture field; public documentation site (`docs/`, GitHub Pages) and privacy policy. |

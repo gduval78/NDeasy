@@ -373,6 +373,58 @@
         }
       }
     },
+    "Base ISO is the lowest ISO value available in your camera's manual mode — usually 100. Check your camera app's manual/pro mode or your device's spec sheet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Basis-ISO ist der niedrigste ISO-Wert im manuellen Modus Ihrer Kamera — meist 100. Prüfen Sie den manuellen/Pro-Modus Ihrer Kamera-App oder das Datenblatt Ihres Geräts."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base ISO is the lowest ISO value available in your camera's manual mode — usually 100. Check your camera app's manual/pro mode or your device's spec sheet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ISO base es el valor ISO más bajo disponible en el modo manual de tu cámara, normalmente 100. Consulta el modo manual/pro de la app de tu cámara o la ficha técnica de tu dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'ISO de base est la valeur ISO la plus basse disponible en mode manuel de votre caméra — généralement 100. Consultez le mode manuel/pro de l'app de votre caméra ou la fiche technique de votre appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'ISO base è il valore ISO più basso disponibile nella modalità manuale della tua fotocamera, di solito 100. Controlla la modalità manuale/pro dell'app della fotocamera o la scheda tecnica del dispositivo."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ISO base é o valor ISO mais baixo disponível no modo manual da sua câmara, normalmente 100. Consulte o modo manual/pro da app da câmara ou a ficha técnica do dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Базовое ISO — это наименьшее значение ISO, доступное в ручном режиме вашей камеры, обычно 100. Проверьте ручной/профессиональный режим приложения камеры или технические характеристики устройства."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基础 ISO 是相机手动模式下可用的最低 ISO 值，通常为 100。请查看相机应用的手动/专业模式或设备的规格表。"
+          }
+        }
+      }
+    },
     "Camera profile constants —" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2270,7 +2322,6 @@
       }
     },
     "Optics" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
